@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reply for You 💕</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Great+Vibes&family=Nunito:wght@600;800&display=swap');
+*{box-sizing:border-box;margin:0;padding:0}
+body{min-height:100vh;display:grid;place-items:center;background:linear-gradient(160deg,#4a1233,#2a0a1e);font-family:'Nunito',sans-serif;color:#5a2540;padding:20px}
+.card{background:linear-gradient(180deg,#fffaf6,#ffeef4);border-radius:28px;padding:40px 28px;max-width:420px;width:100%;text-align:center;box-shadow:0 30px 70px #0008;position:relative}
+.card:before{content:"";position:absolute;inset:8px;border:1px solid #d4a85f80;border-radius:22px;pointer-events:none}
+h1{font-family:'Great Vibes',cursive;font-size:2.8rem;background:linear-gradient(100deg,#b8873a,#e0457b,#c9984a);-webkit-background-clip:text;background-clip:text;color:transparent;margin-bottom:12px}
+p{color:#86566e;line-height:1.7;margin-bottom:28px;font-size:1.05rem}
+.btn{border:0;border-radius:99px;padding:16px 32px;background:linear-gradient(135deg,#f0709b,#c63a75);color:#fff;font:800 1rem 'Nunito',sans-serif;cursor:pointer;box-shadow:0 0 0 1px #d4a85f,0 12px 26px #c63a7544;transition:.2s}
+.btn:hover{transform:translateY(-2px)}
+.btn:disabled{opacity:.5;cursor:default}
+#result{display:none;margin-top:28px;padding:22px;background:#fff;border-radius:18px;border:1px solid #ecc9a0}
+#result .code{font-size:1.6rem;font-weight:800;color:#7a1f4b;letter-spacing:1px;margin:10px 0}
+#result .msg{color:#86566e;font-size:.95rem}
+.heart{font-size:3rem;animation:beat 1.2s infinite}
+@keyframes beat{50%{transform:scale(1.15)}}
+</style>
+</head>
+<body>
+<div class="card">
+  <div class="heart">💗</div>
+  <h1>For the one who made this</h1>
+  <p>Agar tumhe ye birthday surprise pasand aaya… bas ek click karo. Usay pata chal jayega ke tumne reply diya ✨</p>
+  <button class="btn" id="replyBtn" onclick="sendReply()">I loved it 💕</button>
+  <div id="result">
+    <div class="msg">Yeh secret code usay bhej do (WhatsApp / message):</div>
+    <div class="code" id="code"></div>
+    <div class="msg">Jab woh ye code dekhega, usay pata chal jayega ke tumne pura quest complete kiya aur reply diya 💌</div>
+  </div>
+</div>
+<script>
+function sendReply(){
+  const btn=document.getElementById('replyBtn');
+  btn.disabled=true;
+  btn.textContent='Sending love…';
+  const codes=['FAIZA-LOVES-YOU','SHE-SAID-YES','MY-HEART-IS-YOURS','QUEST-COMPLETE','I-ADORE-YOU','FOREVER-YOURS'];
+  const code=codes[Math.floor(Math.random()*codes.length)]+'-'+Math.floor(100+Math.random()*900);
+  document.getElementById('code').textContent=code;
+  document.getElementById('result').style.display='block';
+  localStorage.setItem('faizaReply',code);
+  for(let i=0;i<25;i++){
+    let e=document.createElement('span');
+    e.textContent=['💗','🌸','✨','💕'][Math.floor(Math.random()*4)];
+    e.style.cssText=`position:fixed;top:-20px;left:${Math.random()*100}vw;font-size:${14+Math.random()*18}px;animation:fall 3s linear forwards;z-index:9`;
+    document.body.appendChild(e);
+    setTimeout(()=>e.remove(),3200);
+  }
+}
+const style=document.createElement('style');
+style.textContent='@keyframes fall{to{transform:translateY(110vh) rotate(720deg);opacity:0}}';
+document.head.appendChild(style);
+if(localStorage.getItem('faizaReply')){
+  document.getElementById('replyBtn').disabled=true;
+  document.getElementById('replyBtn').textContent='Already sent 💕';
+  document.getElementById('code').textContent=localStorage.getItem('faizaReply');
+  document.getElementById('result').style.display='block';
+}
+</script>
+</body>
+</html>
