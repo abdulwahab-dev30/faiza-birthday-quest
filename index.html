@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#3a0f2a">
+<title>Faiza's Birthday Quest 💗</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,600&family=Great+Vibes&family=Nunito:wght@400;600;700;800&display=swap');
+:root{--berry:#7a1f4b;--rose:#e0457b;--blush:#ffdbe8;--ivory:#fffaf6;--gold:#d4a85f;--ink:#5a2540;--soft:#86566e}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;font-family:'Nunito',system-ui,sans-serif;color:var(--ink);background:radial-gradient(ellipse at 12% 0,#a82e68 0,transparent 55%),radial-gradient(ellipse at 95% 100%,#5e1a5e 0,transparent 55%),linear-gradient(160deg,#4a1233,#2a0a1e);background-attachment:fixed;overflow-x:hidden}
+#particles{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+.particle{position:absolute;bottom:-35px;color:#ffb3cf;animation:floatUp linear forwards;opacity:.5}
+.spark{position:absolute;color:#ffe2a8;text-shadow:0 0 12px #ffd37a;animation:twinkle 2.4s infinite alternate}
+@keyframes floatUp{to{transform:translateY(-115vh) rotate(40deg);opacity:0}}
+@keyframes twinkle{to{opacity:.25;transform:scale(.6) rotate(25deg)}}
+.wrap{position:relative;z-index:1;width:min(720px,100%);margin:auto;padding:22px 15px 50px}
+.brand{text-align:center;color:#ffc6da;font:italic 600 1.15rem 'Cormorant Garamond',serif;margin:10px 0 16px}
+.progress-shell{height:6px;border-radius:99px;background:#ffffff26;overflow:hidden;margin:0 auto 9px;max-width:520px}
+.progress{height:100%;width:0;background:linear-gradient(90deg,var(--gold),#ff8fb7);border-radius:99px;transition:width .6s}
+.progress-label{text-align:center;font-size:.78rem;color:#ffd3e3;margin-bottom:20px}
+.panel{display:none;position:relative;background:linear-gradient(180deg,#fffaf6,#ffeef4);border-radius:30px;padding:clamp(28px,5.5vw,50px);box-shadow:0 34px 80px #0008;animation:enter .55s cubic-bezier(.2,.8,.2,1) both}
+.panel:before{content:"";position:absolute;inset:9px;border:1px solid #d4a85f80;border-radius:22px;pointer-events:none}
+.panel.active{display:block}
+@keyframes enter{from{opacity:0;transform:translateY(16px) scale(.985)}to{opacity:1;transform:none}}
+.center{text-align:center}
+.eyebrow{font:italic 600 1.15rem 'Cormorant Garamond',serif;color:#a5742b}
+.script{font:clamp(3.4rem,13vw,6rem)/1.15 'Great Vibes',cursive;margin:8px 0 4px;padding:0 .1em;background:linear-gradient(100deg,#b8873a 0,#f0cf8c 25%,#e0457b 55%,#b8316a 75%,#c9984a 100%);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:foil 7s ease-in-out infinite alternate}
+@keyframes foil{to{background-position:100% 0}}
+.heading{font:700 clamp(1.8rem,5.6vw,2.6rem)/1.15 'Cormorant Garamond',serif;color:var(--berry);margin:0 0 14px}
+.sub{line-height:1.85;color:var(--soft);font-size:1rem;max-width:50ch;margin:0 auto}
+.big-emoji{display:grid;place-items:center;width:112px;height:112px;margin:14px auto 8px;border-radius:50%;font-size:3.4rem;background:radial-gradient(circle at 35% 30%,#fff,#ffd2e2);box-shadow:0 0 0 6px #fff,0 0 0 7px var(--gold),0 20px 40px #e0457b44;animation:bob 3.4s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-8px) rotate(2deg)}}
+.btn{border:0;border-radius:99px;padding:15px 26px;background:linear-gradient(135deg,#f0709b,#c63a75);color:#fff;font:800 .95rem 'Nunito',sans-serif;cursor:pointer;box-shadow:0 0 0 1px var(--gold),0 12px 26px #c63a7544;transition:transform .2s,box-shadow .2s;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.btn:hover{transform:translateY(-2px);box-shadow:0 0 0 1px var(--gold),0 16px 32px #c63a7566}
+.btn.secondary{background:#fff;color:var(--berry);box-shadow:0 0 0 1px #ecc3d3}
+.btn:disabled{opacity:.4;cursor:not-allowed;transform:none}
+.btn:focus-visible,.answer:focus-visible,.balloon:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:26px}
+.question-top{display:flex;justify-content:space-between;align-items:center;color:var(--berry);font-size:.8rem;font-weight:800;margin-bottom:20px}
+.pill{border-radius:99px;padding:7px 13px;background:#fff;box-shadow:0 0 0 1px #f0c9d9}
+.question{font:700 clamp(1.7rem,5.6vw,2.4rem)/1.25 'Cormorant Garamond',serif;color:var(--berry);text-align:center;margin:6px 0 24px}
+.answers{display:grid;gap:11px}
+.answer{width:100%;display:flex;align-items:center;gap:13px;text-align:left;padding:13px 16px;border:1.5px solid #f2cddb;background:#fff;border-radius:18px;color:#6b3550;font:700 .98rem 'Nunito',sans-serif;cursor:pointer;transition:.2s}
+.answer i{font-style:normal;flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--blush);color:var(--berry);font-size:.8rem;font-weight:800}
+.answer:hover:not(:disabled){border-color:var(--rose);transform:translateX(4px);box-shadow:0 8px 20px #e0457b22}
+.answer.correct{background:#eaf8ef;border-color:#7bc693;color:#2f6e45}.answer.correct i{background:#7bc693;color:#fff}
+.answer.wrong{background:#fff1f1;border-color:#e79b9b;color:#a44b4b}.answer.wrong i{background:#e79b9b;color:#fff}
+.feedback{text-align:center;min-height:26px;color:var(--rose);font-weight:800;margin-top:16px;font-size:.92rem}
+.sky{position:relative;height:320px;margin:22px auto 14px;border-radius:22px;overflow:hidden;background:linear-gradient(180deg,#ffe3ee,#f3dcff 70%,#ffeef6);box-shadow:inset 0 0 0 1px #ecc9a0}
+.balloon{position:absolute;bottom:-80px;padding:6px;border:0;background:none;cursor:pointer;font-size:3.2rem;line-height:1;animation:rise linear forwards}
+.balloon span{display:block;transition:transform .15s}.balloon:hover span{transform:scale(1.1)}
+.balloon.popped{animation-play-state:paused;pointer-events:none}.balloon.popped span{animation:pop .35s forwards}
+@keyframes rise{to{transform:translateY(-420px)}}@keyframes pop{to{transform:scale(1.8);opacity:0}}
+.cake{width:260px;max-width:100%;margin:36px auto 8px}
+.candles{display:flex;justify-content:space-between;padding:0 19%;position:relative;z-index:2}
+.candle{position:relative;width:14px;height:50px;margin-top:28px;border:0;padding:0;border-radius:4px 4px 0 0;background:repeating-linear-gradient(135deg,#fff 0 6px,#ff9fc0 6px 12px);cursor:pointer}
+.candle:before{content:"";position:absolute;inset:-36px -14px 0}
+.flame{position:absolute;left:50%;top:-25px;width:14px;height:24px;margin-left:-7px;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;background:radial-gradient(circle at 50% 70%,#fff6c7,#ffc94d 55%,#ff8a3d);box-shadow:0 0 18px 6px #ffc94d88;transform-origin:50% 100%;animation:flick .25s infinite alternate}
+@keyframes flick{to{transform:scale(.92,1.1) rotate(-4deg)}}
+.candle.out .flame{animation:none;opacity:0;transform:scale(.3);transition:.3s}
+.candle.out{cursor:default}
+.tier{margin:0 auto;position:relative;border-radius:14px 14px 6px 6px;box-shadow:inset 0 -8px 0 #0000000d}
+.tier.top{width:64%;height:58px;background:linear-gradient(180deg,#fff 0 15px,#ffb6cf 15px)}
+.tier.bottom{width:100%;height:80px;margin-top:-3px;background:linear-gradient(180deg,#fff 0 17px,#f06c9b 17px)}
+.plate{width:120%;margin:-3px -10% 0;height:13px;border-radius:50%;background:linear-gradient(#f6e3b5,#d4a85f);box-shadow:0 8px 16px #7a1f4b33}
+.stat{display:inline-block;padding:8px 15px;border-radius:99px;background:#fff;box-shadow:0 0 0 1px #ecc9a0;color:#8a5a1c;font-weight:800;font-size:.82rem;margin:4px}
+.reveal-letter{position:relative;background:#fffdf9;border:1px solid #e6cd9c;border-radius:20px;padding:clamp(22px,5vw,34px);text-align:left;font:500 1.22rem/1.85 'Cormorant Garamond',serif;color:#5d3149;margin-top:-22px;box-shadow:0 18px 40px #7a1f4b1f;animation:enter .8s .2s both}
+.reveal-letter .salute{font:2.5rem/1.3 'Great Vibes',cursive;color:var(--rose);text-align:center}
+.final-heart{position:relative;z-index:1;display:grid;place-items:center;width:76px;height:76px;margin:24px auto 0;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ff7ea8,#a81f55);color:#ffe0ea;font-size:2.2rem;box-shadow:0 0 0 4px #d4a85f66,0 12px 26px #a81f5566;animation:beat 1.3s infinite}
+@keyframes beat{50%{transform:scale(1.1)}}
+footer{text-align:center;color:#ffc6da;font:italic 600 1rem 'Cormorant Garamond',serif;margin:26px 0 0}
+.confetti{position:fixed;top:-30px;z-index:5;pointer-events:none;animation:fall 3.4s linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg);opacity:0}}
+@media(max-width:520px){.wrap{padding:14px 11px 35px}.panel{border-radius:24px;padding:28px 18px}.panel:before{inset:7px;border-radius:18px}.balloon{font-size:2.7rem}.sky{height:290px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<div id="particles"></div>
+<div class="wrap">
+  <div class="brand">A little birthday adventure, made with love</div>
+  <div class="progress-shell"><div class="progress" id="progress"></div></div>
+  <div class="progress-label" id="progressLabel">Your surprise is waiting 💗</div>
+
+  <section class="panel active center" id="welcome">
+    <div class="eyebrow">To the birthday girl</div>
+    <span class="big-emoji">🎀</span>
+    <div class="script">Happy Birthday, Faiza!</div>
+    <h2 class="heading">Your little love quest starts here</h2>
+    <p class="sub">I made a tiny adventure just for you. There are questions, a little memory game, and one final surprise. Take your time, beautiful. Every click brings you closer to the birthday magic. 💕</p>
+    <div class="actions"><button class="btn" onclick="startQuest()">Let's begin, birthday girl ✨</button></div>
+  </section>
+
+  <section class="panel" id="quiz">
+    <div class="question-top"><span class="pill" id="qCount">Question 1 of 10</span><span class="pill">💗 Love quiz</span></div>
+    <div class="question" id="questionText"></div>
+    <div class="answers" id="answers"></div>
+    <div class="feedback" id="feedback" aria-live="polite"></div>
+    <div class="actions"><button class="btn" id="nextQuestion" disabled onclick="nextQuestion()">Next question →</button></div>
+  </section>
+
+  <section class="panel center" id="photo">
+    <div class="eyebrow">Level 2: Balloon pop</div>
+    <h2 class="heading">Pop the birthday balloons 🎈</h2>
+    <p class="sub">Tap the floating balloons to pop them. Every balloon hides a little message just for you. Pop 10 to unlock your final surprise.</p>
+    <div class="sky" id="sky"></div>
+    <div><span class="stat" id="pairs">Popped: 0 / 10</span></div>
+    <div class="feedback" id="memoryFeedback" aria-live="polite">Tap a balloon to start!</div>
+    <div class="actions"><button class="btn" id="photoContinue" disabled onclick="showFinal()">Unlock your final surprise 💌</button></div>
+  </section>
+
+  <section class="panel center" id="final">
+    <div class="eyebrow">The last level, just for you</div>
+    <div class="cake" id="cake">
+      <div class="candles"><button class="candle" aria-label="Blow out candle 1"><i class="flame"></i></button><button class="candle" aria-label="Blow out candle 2"><i class="flame"></i></button><button class="candle" aria-label="Blow out candle 3"><i class="flame"></i></button><button class="candle" aria-label="Blow out candle 4"><i class="flame"></i></button><button class="candle" aria-label="Blow out candle 5"><i class="flame"></i></button></div>
+      <div class="tier top"></div><div class="tier bottom"></div><div class="plate"></div>
+    </div>
+    <div class="script">You did it, Faiza!</div>
+    <h2 class="heading">One last birthday wish…</h2>
+    <p class="sub" id="wishHint">Close your eyes and make a wish. Then tap each candle to blow it out. 🕯️</p>
+    <div id="finalMessage" style="display:none">
+      <div class="final-heart">♥</div>
+      <div class="reveal-letter">
+        <div class="salute">My dearest Faiza,</div>
+        Happy Birthday, my love! ❤️ I hope this new year of your life brings you endless smiles, peaceful days, beautiful surprises, and every little thing your heart wishes for. You make ordinary moments feel special, and I feel lucky to have you in my life. Keep shining, keep smiling, and never forget how precious you are to me. Today, tomorrow, and in all the days ahead — I’m always cheering for you. 💗
+        <div class="salute" style="margin-top:12px">With all my love ♥</div>
+      </div>
+      <p class="sub" style="margin-top:18px">Happy Birthday once again, beautiful. 🌸</p>
+    </div>
+  </section>
+  <footer>Made with a little code, a lot of love, and one very special person in mind. 💗</footer>
+</div>
+<script>
+const panels=['welcome','quiz','photo','final'];let current=0,questionIndex=0,answered=false,selectedPhotos=[],deck=[],flipped=[],matched=0,moves=0,lock=false;
+const questions=[
+ {q:"What's the best thing about today?",a:["It's your birthday! 🎂","Cake, obviously 🍰","Getting spoiled with love 💗"],correct:0,why:"Exactly! The whole day is yours, Faiza! 💕"},
+ {q:"Who deserves all the happiness in the world?",a:["You do, Faiza 🌸","The birthday cake","Everyone — but you first!"],correct:0,why:"You deserve the whole universe of happiness. ✨"},
+ {q:"What's my favourite kind of moment?",a:["A quiet day","Any moment with you ❤️","A long weekend"],correct:1,why:"Any moment with you is my favourite. 🥹"},
+ {q:"If I could send you one thing right now, what would it be?",a:["A box of chocolates 🍫","A thousand hugs and kisses 💋","A holiday ticket ✈️"],correct:1,why:"Sending you the biggest virtual hug!"},
+ {q:"What should your birthday be full of?",a:["Smiles and surprises 🎁","Stress and chores","Boring meetings"],correct:0,why:"Only smiles, surprises and beautiful memories today!"},
+ {q:"Who is the queen of this little website?",a:["The internet","Faiza, of course 👑","The birthday cake"],correct:1,why:"All hail the birthday queen! 👑"},
+ {q:"Choose your birthday superpower:",a:["Make flowers bloom 🌷","Make everyone smile 😊","Get unlimited wishes ✨"],correct:2,why:"May every wish you make come true!"},
+ {q:"What's better than a perfect birthday gift?",a:["A perfect day","Feeling loved every day 💗","Both, obviously!"],correct:2,why:"You deserve both and so much more."},
+ {q:"If today had a colour, what would it be?",a:["Dreamy pink 🌸","Grey clouds","Plain old beige"],correct:0,why:"A whole day in your favourite dreamy pink!"},
+ {q:"One final question: are you ready for your surprise?",a:["YESSS! 😍","Obviously yes! 💖","Both answers!"],correct:2,why:"Then let's unlock your final birthday surprise! 💌"}
+];
+function showPanel(id){panels.forEach(p=>document.getElementById(p).classList.toggle('active',p===id));window.scrollTo({top:0,behavior:'smooth'});updateProgress();}
+function updateProgress(){let pct=current===0?0:current===1?Math.round((questionIndex/10)*55)+5:current===2?72:100;document.getElementById('progress').style.width=pct+'%';document.getElementById('progressLabel').textContent=current===0?'Your surprise is waiting 💗':current===1?`Love quest: question ${questionIndex+1} of 10`:current===2?'Balloon pop: one step closer!':'Surprise unlocked, all for you 💖';}
+function startQuest(){current=1;showPanel('quiz');renderQuestion();}
+function renderQuestion(){answered=false;let q=questions[questionIndex];document.getElementById('qCount').textContent=`Question ${questionIndex+1} of 10`;document.getElementById('questionText').textContent=q.q;document.getElementById('feedback').textContent='';document.getElementById('nextQuestion').disabled=true;document.getElementById('nextQuestion').textContent=questionIndex===9?'Go to the photo game →':'Next question →';let box=document.getElementById('answers');box.innerHTML='';q.a.forEach((a,i)=>{let b=document.createElement('button');b.className='answer';b.innerHTML='<i>'+String.fromCharCode(65+i)+'</i><span></span>';b.lastChild.textContent=a;b.onclick=()=>chooseAnswer(i,b);box.appendChild(b)});updateProgress();}
+function chooseAnswer(i,btn){if(answered)return;answered=true;let q=questions[questionIndex];[...document.querySelectorAll('.answer')].forEach((b,n)=>{b.disabled=true;if(n===q.correct)b.classList.add('correct');else if(n===i)b.classList.add('wrong')});document.getElementById('feedback').textContent=i===q.correct?q.why:'Aww, cute choice! The birthday queen gets all the love either way. 💗';document.getElementById('nextQuestion').disabled=false;}
+function nextQuestion(){if(!answered)return;questionIndex++;if(questionIndex<10){renderQuestion()}else{current=2;showPanel('photo');startBalloons();}}
+const wishes=["Your smile can brighten any day 🌸","You make ordinary moments feel special 💗","You are so beautiful, inside and out ✨","Your laugh is my favourite sound 🥰","You deserve every happy thing in the world 🌷","You make my world softer and sweeter 🍓","I am so lucky to have you 💕","You are stronger than you know 🦋","Every day with you is a gift 🎁","Happy Birthday, my love! 🎂"];
+let popped=0,balloonTimer=null;
+function startBalloons(){clearInterval(balloonTimer);popped=0;document.getElementById('sky').innerHTML='';document.getElementById('pairs').textContent='Popped: 0 / 10';document.getElementById('photoContinue').disabled=true;document.getElementById('memoryFeedback').textContent='Tap a balloon to start!';spawnBalloon();balloonTimer=setInterval(spawnBalloon,800)}
+function spawnBalloon(){let sky=document.getElementById('sky');if(sky.children.length>7)return;let b=document.createElement('button');b.className='balloon';b.setAttribute('aria-label','Pop this balloon');b.innerHTML='<span>🎈</span>';b.firstChild.style.filter='hue-rotate('+[0,20,310,280,340][Math.floor(Math.random()*5)]+'deg)';b.style.left=(4+Math.random()*80)+'%';b.style.animationDuration=(5+Math.random()*3)+'s';b.onclick=()=>popBalloon(b);b.addEventListener('animationend',e=>{if(e.animationName==='rise')b.remove()});sky.appendChild(b)}
+function popBalloon(b){if(b.classList.contains('popped')||popped>=10)return;b.classList.add('popped');navigator.vibrate&&navigator.vibrate(25);b.firstChild.textContent='✨';popped++;document.getElementById('pairs').textContent='Popped: '+popped+' / 10';document.getElementById('memoryFeedback').textContent=wishes[popped-1];setTimeout(()=>b.remove(),350);if(popped>=10){clearInterval(balloonTimer);document.getElementById('photoContinue').disabled=false;confetti(40);setTimeout(()=>document.getElementById('sky').innerHTML='',400)}}
+function showFinal(){current=3;showPanel('final');}
+function confetti(n=70){let chars=['💗','🌸','✨','💕','🌷','💖','⭐'];for(let i=0;i<n;i++){let e=document.createElement('span');e.className='confetti';e.textContent=chars[Math.floor(Math.random()*chars.length)];e.style.left=Math.random()*100+'vw';e.style.fontSize=(14+Math.random()*18)+'px';e.style.animationDelay=Math.random()*.9+'s';document.body.appendChild(e);setTimeout(()=>e.remove(),4500)}}
+function birthdayMagic(){document.getElementById('finalMessage').style.display='block';confetti(100);document.getElementById('wishHint').style.display='none';document.getElementById('progressLabel').textContent='A little love, just for you 💗';}
+for(let i=0;i<13;i++){let s=document.createElement('span');s.className='spark';s.textContent='✦';s.style.left=Math.random()*100+'%';s.style.top=Math.random()*100+'%';s.style.animationDelay=Math.random()*3+'s';document.getElementById('particles').appendChild(s)}
+setInterval(()=>{let h=document.createElement('span');h.className='particle';h.textContent=['♥','♡','✧'][Math.floor(Math.random()*3)];h.style.left=Math.random()*100+'%';h.style.fontSize=(13+Math.random()*18)+'px';h.style.animationDuration=(7+Math.random()*5)+'s';document.getElementById('particles').appendChild(h);setTimeout(()=>h.remove(),12500)},850);
+
+let candlesOut=0;document.querySelectorAll('.candle').forEach(c=>c.onclick=()=>{if(c.classList.contains('out'))return;c.classList.add('out');candlesOut++;navigator.vibrate&&navigator.vibrate(30);let left=5-candlesOut;document.getElementById('wishHint').textContent=left?left+(left>1?' candles':' candle')+' left, keep going! 🕯️':'Your wish is on its way 💗';if(!left)setTimeout(birthdayMagic,800)});
+</script>
+</body></html>
